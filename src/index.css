@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/*
+ * Wavy Ceylon design tokens: calm tropical luxury.
+ *   ivory  #F5F3EB  page background
+ *   forest #172B21  primary text, selected/primary buttons
+ *   sage   #B7C6B2  supporting sections
+ *   sand   #E6DDCE  supporting surfaces, chips
+ *   citron #D9E5A3  booking actions (use sparingly)
+ */
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-ivory: #F5F3EB;
+  --color-forest: #172B21;
+  --color-sage: #B7C6B2;
+  --color-sand: #E6DDCE;
+  --color-citron: #D9E5A3;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-forest);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .font-display {
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 50;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Gentle press feedback on every button and pill link */
+  button:not(:disabled),
+  a[class*="rounded-full"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-timing-function: var(--ease-calm);
+  }
+  button:not(:disabled):active,
+  a[class*="rounded-full"]:active {
+    transform: scale(0.97);
+  }
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Hero background: slow cinematic drift */
+@keyframes calm-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
+.animate-calm-zoom {
+  animation: calm-zoom 14s var(--ease-calm) forwards;
+}
+
+/* Soft floating decorative shapes */
+@keyframes float-soft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+.animate-float-soft {
+  animation: float-soft 9s ease-in-out infinite;
+}
+
+/* Horizontal carousels: hide the scrollbar, keep the scrolling */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

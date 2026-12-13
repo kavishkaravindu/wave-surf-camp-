@@ -1,0 +1,6 @@
+{
+  "name": "Waveyu Surf Camp",
+  "description": "An 8-day Sri Lanka surf camp in Ahangama combining daily coached sessions, tropical villa living, and island adventures for every skill level.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

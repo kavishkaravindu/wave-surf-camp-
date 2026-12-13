@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# AI Studio workspace files (not part of the website)
+.aistudio/
+# Unused third-party template screenshot (licence unclear), kept local only
+public/assets/aistudio/
