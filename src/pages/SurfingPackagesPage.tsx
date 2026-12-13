@@ -14,9 +14,10 @@ import { PackageCard } from '../components/PackageCard';
 import { ROUTES } from '../router';
 import { SITE_NAME, usePageMeta } from '../seo';
 import { PricingSection } from '../components/PricingSection';
+import { SurfingSections } from '../components/SurfingSections';
 import { ArrowLink, CARD, CtaBand, HOME_CRUMB, PageHero, Section } from '../components/ui';
 
-const CRUMBS = [HOME_CRUMB, { name: 'Packages', path: ROUTES.packages }];
+const CRUMBS = [HOME_CRUMB, { name: 'Surfing Packages', path: ROUTES.packages }];
 
 
 const PACKAGES_JSONLD = [
@@ -33,12 +34,13 @@ const PACKAGES_JSONLD = [
   },
 ];
 
-export function PackagesPage() {
+/** Surfing + packages in one page: levels, coaching, dates, prices and inclusions. */
+export function SurfingPackagesPage() {
   const camp = useCamp();
 
   usePageMeta({
-    title: 'Surf Camp Packages & Prices — Sri Lanka | Wavy Ceylon',
-    description: `Compare Wavy Ceylon surf camp packages in Ahangama, Sri Lanka. ${BOOKABLE_ROOMS.map(
+    title: 'Surfing Packages — Surf Lessons, Dates & Prices in Sri Lanka | Wavy Ceylon',
+    description: `Surf lessons for every level and all-inclusive surf camp packages in Ahangama, Sri Lanka: 10 coached sessions, video analysis and boards. ${BOOKABLE_ROOMS.map(
       (room) => `${room.title} ${formatUsd(room.pricePerGuest)}`,
     ).join(', ')} per guest for 8 days with surf coaching, villa stay and excursions.`,
     path: ROUTES.packages,
@@ -50,8 +52,8 @@ export function PackagesPage() {
     <>
       <PageHero
         eyebrow="8 Days · 7 Nights · All Levels"
-        title="Surf + Stay Packages"
-        intro="One all-inclusive surf week, three ways to stay. Pick your dates and room. Coaching, boards, breakfast, family dinners and the island excursion are included in every package."
+        title="Surfing Packages"
+        intro="Ten coached surf sessions with ISA-certified Sri Lankan coaches, daily video analysis and boards for your level, plus villa stay, breakfast, family dinners and the island excursion. Choose your level, dates and room."
         image={CAMP_IMAGES.heroPalmSurf}
         imageAlt="Overhead view of surfers carrying boards through green palm trees in Sri Lanka"
         crumbs={CRUMBS}
@@ -73,6 +75,8 @@ export function PackagesPage() {
           ))}
         </div>
       </Section>
+
+      <SurfingSections />
 
       <PricingSection
         cohorts={camp.cohorts}

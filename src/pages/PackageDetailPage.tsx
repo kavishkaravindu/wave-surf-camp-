@@ -43,7 +43,7 @@ export function PackageDetailPage({ pkg }: { pkg: SurfPackage }) {
   const camp = useCamp();
   const cover = img(pkg.cover);
   const crumbs = useMemo(
-    () => [HOME_CRUMB, { name: 'Packages', path: ROUTES.packages }, { name: pkg.name, path: pkg.path }],
+    () => [HOME_CRUMB, { name: 'Surfing Packages', path: ROUTES.packages }, { name: pkg.name, path: pkg.path }],
     [pkg],
   );
   const jsonLd = useMemo(

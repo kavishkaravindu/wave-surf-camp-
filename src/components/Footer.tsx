@@ -9,13 +9,12 @@ interface FooterProps {
 const EXPLORE_LINKS = [
   { label: 'Surf Camp', href: ROUTES.camp },
   { label: 'Accommodation', href: ROUTES.accommodation },
-  { label: 'Surfing & Levels', href: ROUTES.surfing },
   { label: 'Experiences', href: ROUTES.experiences },
   { label: 'Surf Spots', href: ROUTES.surfSpots },
 ] as const;
 
 const PLAN_LINKS = [
-  { label: 'Dates & Packages', href: ROUTES.packages },
+  { label: 'Surfing Packages', href: ROUTES.packages },
   { label: 'Facilities & Food', href: `${ROUTES.camp}#facilities` },
   { label: 'Gallery', href: ROUTES.gallery },
   { label: 'FAQ', href: ROUTES.faq },

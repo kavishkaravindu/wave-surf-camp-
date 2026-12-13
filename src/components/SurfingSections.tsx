@@ -1,20 +1,14 @@
 import { Check } from 'lucide-react';
 import { useCamp } from '../campContext';
-import { CAMP_IMAGES, INCLUDED_PERKS, SURF_LEVELS, WEEKLY_PROGRAM } from '../data/campData';
+import { INCLUDED_PERKS, SURF_LEVELS, WEEKLY_PROGRAM } from '../data/campData';
 import { ROUTES } from '../router';
-import { usePageMeta } from '../seo';
-import { LevelsSection } from '../components/LevelsSection';
+import { LevelsSection } from './LevelsSection';
 import {
   ArrowButton,
   ArrowLink,
   CARD,
-  CtaBand,
-  HOME_CRUMB,
-  PageHero,
   Section,
-} from '../components/ui';
-
-const CRUMBS = [HOME_CRUMB, { name: 'Surfing', path: ROUTES.surfing }];
+} from './ui';
 
 const METHOD = [
   {
@@ -42,29 +36,13 @@ const SAFETY = [
   'Coaches are ISA-certified and stay in the lineup with you.',
 ];
 
-export function SurfingPage() {
+/** Surf school content (levels, coaching, boards, week, safety) shown on the Surfing Packages page. */
+export function SurfingSections() {
   const camp = useCamp();
   const surfPerks = INCLUDED_PERKS.filter((perk) => /surf|video|quiver/i.test(perk));
 
-  usePageMeta({
-    title: 'Surf Lessons & Coaching in Sri Lanka for All Levels | Wavy Ceylon',
-    description:
-      'Coached surf lessons in Ahangama, Sri Lanka for first-timers to advanced surfers. 10 coached sessions with ISA-certified coaches, daily video analysis and boards included.',
-    path: ROUTES.surfing,
-    breadcrumbs: CRUMBS,
-  });
-
   return (
     <>
-      <PageHero
-        eyebrow="Coached Surf Sessions · All Levels"
-        title="Surfing at Wavy Ceylon"
-        intro="Ten coached sessions across the week with ISA-certified Sri Lankan coaches, daily video analysis and a board quiver matched to your level."
-        image={CAMP_IMAGES.dawnSurf}
-        imageAlt="Two surfers paddling out across glassy golden dawn waves in Ahangama"
-        crumbs={CRUMBS}
-      />
-
       <LevelsSection
         selectedLevel={camp.selectedLevel}
         onSelectLevel={camp.setSelectedLevel}
@@ -197,14 +175,6 @@ export function SurfingPage() {
           </div>
         </div>
       </Section>
-
-      <CtaBand
-        title="Start at your level"
-        text="Tell us your surf level when you book and we will match your group, boards and spots."
-        buttonLabel="Book Surf Camp"
-        onClick={() => camp.openBooking({ skillLevelId: camp.selectedLevel })}
-        secondary={{ to: ROUTES.packages, label: 'See packages' }}
-      />
     </>
   );
 }

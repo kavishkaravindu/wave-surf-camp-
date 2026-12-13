@@ -11,8 +11,7 @@ interface NavbarProps {
 const PRIMARY_LINKS = [
   { label: 'Surf Camp', href: ROUTES.camp },
   { label: 'Accommodation', href: ROUTES.accommodation },
-  { label: 'Surfing', href: ROUTES.surfing },
-  { label: 'Packages', href: ROUTES.packages },
+  { label: 'Surfing Packages', href: ROUTES.packages },
   { label: 'Experiences', href: ROUTES.experiences },
 ] as const;
 

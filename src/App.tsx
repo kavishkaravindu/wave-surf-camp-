@@ -8,7 +8,7 @@ import {
 } from './data/campData';
 import { decrementCohortSpots } from './utils/booking';
 import { CampContext, CampContextValue, OpenBookingOptions } from './campContext';
-import { ROUTES, scrollToHash, usePathname } from './router';
+import { LEGACY_SURFING_PACKAGES_PATHS, ROUTES, scrollToHash, usePathname } from './router';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
@@ -17,8 +17,7 @@ import { StoryModal } from './components/StoryModal';
 import { HomePage } from './pages/HomePage';
 import { CampPage } from './pages/CampPage';
 import { AccommodationPage } from './pages/AccommodationPage';
-import { SurfingPage } from './pages/SurfingPage';
-import { PackagesPage } from './pages/PackagesPage';
+import { SurfingPackagesPage } from './pages/SurfingPackagesPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
 import { SurfSpotsPage } from './pages/SurfSpotsPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -35,15 +34,15 @@ const PAGES: Record<string, ComponentType> = {
   [ROUTES.home]: HomePage,
   [ROUTES.camp]: CampPage,
   [ROUTES.accommodation]: AccommodationPage,
-  [ROUTES.surfing]: SurfingPage,
-  [ROUTES.packages]: PackagesPage,
+  [ROUTES.packages]: SurfingPackagesPage,
+  ...Object.fromEntries(LEGACY_SURFING_PACKAGES_PATHS.map((path) => [path, SurfingPackagesPage])),
   [ROUTES.experiences]: ExperiencesPage,
   [ROUTES.surfSpots]: SurfSpotsPage,
   [ROUTES.gallery]: GalleryPage,
   [ROUTES.faq]: FaqPage,
   [ROUTES.contact]: ContactPage,
   // The package index lives at /packages; /surf-packages shows the same page.
-  [PACKAGES_BASE_PATH]: PackagesPage,
+  [PACKAGES_BASE_PATH]: SurfingPackagesPage,
 };
 
 export default function App() {

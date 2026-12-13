@@ -15,14 +15,19 @@ export const ROUTES = {
   home: '/',
   camp: '/surf-camp',
   accommodation: '/accommodation',
-  surfing: '/surfing',
-  packages: '/packages',
+  // Surfing and packages share one page; both keys point to it so every
+  // existing link lands there.
+  surfing: '/surfing-packages',
+  packages: '/surfing-packages',
   experiences: '/experiences',
   surfSpots: '/surf-spots',
   gallery: '/gallery',
   faq: '/faq',
   contact: '/contact',
 } as const;
+
+/** Old addresses that now open the Surfing Packages page. */
+export const LEGACY_SURFING_PACKAGES_PATHS = ['/surfing', '/packages'] as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
